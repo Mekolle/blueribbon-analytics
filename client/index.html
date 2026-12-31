@@ -68,7 +68,7 @@ summary{cursor:pointer;padding:12px 0;min-height:44px;border-top:1px solid var(-
 </section>
 <main id="main">
   <section>
-    <div class="c" id="thanks" role="status" tabindex="-1" hidden><h2>Sent, thank you.</h2><p id="tn"></p><div class="row" style="justify-content:flex-start;margin-top:14px"><button class="b" id="more" type="button">Send another request</button><button class="b s" id="fine" type="button">That is all</button></div></div>
+    <div class="c" id="thanks" role="status" tabindex="-1" hidden><h2>Sent, thank you.</h2><p id="tn"></p></div>
     <div class="c" id="ask" hidden><div class="row"><h2>Send a request</h2><button class="b s" id="close" type="button">Close</button></div><div id="form"></div></div>
     <div class="c" id="reqs"><div class="row"><h2>Your requests</h2><button class="b" id="open" type="button">Send a request</button></div><div class="list" id="list"></div></div>
   </section>
@@ -99,7 +99,7 @@ async function load(){
     data=d;draw()}
   catch{if(!data&&mine==key)say('Your project did not load','Please check your connection and try again.',1)}
 }
-const P={all:'All time',week:'This week',month:'This month',year:'Year to date'};let per='all',cur=0,every=0,nth=1;
+const P={all:'All time',week:'This week',month:'This month',year:'Year to date'};let per='all',cur=0,every=0;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const from=()=>{const d=new Date();if(per=='week')d.setDate(d.getDate()-(d.getDay()+6)%7);else if(per=='month')d.setDate(1);else if(per=='year')d.setMonth(0,1);return per=='all'?'':iso(d)};
 function item(r){
@@ -132,7 +132,7 @@ function ask(on){
   $('#ask').hidden=!on;$('#reqs').hidden=on;$('#page').classList.toggle('asking',on);
   if(!on){$('#form').innerHTML='';return}
   $('#thanks').hidden=true;
-  const src=`https://tally.so/embed/${FORM}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&project=${encodeURIComponent((data.projects||[data])[cur].title)}&n=${nth}`;
+  const src=`https://tally.so/embed/${FORM}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&project=${encodeURIComponent((data.projects||[data])[cur].title)}`;
   $('#form').innerHTML=`<iframe title="Send a request" height="380" data-tally-src="${esc(src)}"></iframe>`;
   const go=()=>window.Tally?Tally.loadEmbeds():$('#form iframe')&&($('#form iframe').src=src);
   if(window.Tally)go();else{const s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';s.onload=s.onerror=go;document.body.append(s)}
@@ -143,10 +143,10 @@ addEventListener('message',e=>{
   if(m?.event!='Tally.FormSubmitted'||(m.payload?.formId&&m.payload.formId!=FORM))return;
   const T=(m.payload?.fields||[]).filter(f=>f.type=='TEXTAREA').map(f=>f.answer?.value??f.answer?.raw??f.value).filter(v=>typeof v=='string'&&v.trim());
   const p=(data.projects||[data])[cur].title;sent.push(...T.map(t=>({t,p,id:m.payload.id||'',at:Date.now()})));store(sent);
-  ask(false);draw();$('#tn').textContent=`I have request ${nth}. You will see its status change here, and I will email you if I have a question.`;nth++;$('#more').textContent='Send request '+nth;
+  ask(false);draw();$('#tn').textContent=(T.length>1?`I have your ${T.length} requests.`:'I have your request.')+' You will see the status change here, and I will email you if I have a question.';
   $('#thanks').hidden=false;$('#thanks').focus({preventScroll:true});$('#thanks').scrollIntoView({behavior:'smooth',block:'center'});
 });
-$('#open').onclick=()=>{nth=1;ask(true)};$('#close').onclick=()=>ask(false);$('#more').onclick=()=>ask(true);$('#fine').onclick=()=>{$('#thanks').hidden=true;nth=1};
+$('#open').onclick=()=>ask(true);$('#close').onclick=()=>ask(false);
 $('#seg').onclick=e=>{const b=e.target.closest('[data-p]');if(b){per=b.dataset.p;every=0;draw();$(`#seg [data-p=${per}]`).focus()}};
 $('#proj').onchange=e=>{cur=+e.target.value;every=0;$('#thanks').hidden=true;draw();$('#proj').focus()};
 $('#list').onclick=e=>{if(e.target.id=='every'){every=!every;draw();$('#every')?.focus({preventScroll:true})}};
