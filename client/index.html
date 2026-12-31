@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#001C6E">
+<title>Your project | Blueribbon Analytics</title>
+<link rel="icon" href="../images/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&amp;display=swap">
+<!-- Client project page. No client details live in this file: they are loaded with the private key in the link. -->
+<style>
+:root{--navy:#012875;--deep:#001C6E;--gold:#FCC807;--base:#F2F4F8;--ink:#1A2850;--slate:#4A5878;--line:#DCE2ED;--on:#C9D3EC;--w:max(20px,calc(50vw - 540px))}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ol{margin:0}h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.01em}h2{font-size:19px;line-height:1.3;margin-bottom:10px}
+small{display:block;color:var(--slate);font-size:14px}a{color:var(--navy);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #1E5BD8;outline-offset:2px}
+header{background:var(--deep);color:#fff;padding:22px var(--w) 36px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;margin-bottom:34px}.brand img{height:34px;width:auto}
+header p{color:var(--on)}header h1{margin-bottom:8px}
+#steps{list-style:none;display:flex;margin-top:34px;padding:0}
+#steps li{flex:1;position:relative;padding-top:28px;font-size:15px;color:var(--on)}
+#steps li::before{content:'';position:absolute;top:8px;left:0;right:0;height:3px;background:#ffffff2e}#steps li:last-child{flex:none}
+#steps li span{position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;background:#33498c;border:3px solid var(--deep)}
+#steps .d::before,#steps .d span{background:#fff}#steps .n{color:#fff;font-weight:700}#steps .n span{background:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;padding:28px var(--w) 64px;align-items:start}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+#now h2{font-size:26px}.when{color:var(--slate);font-size:14px;margin-top:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}.b:hover{background:#0a3a9a}
+.b.s{background:#E8ECF4;color:var(--navy)}.b.s:hover{background:#dbe2ef}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.row h2{margin:0}
+.li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}.li>span:first-child{flex:1}
+.list{margin-top:14px}
+.pill{font-size:14px;padding:3px 11px;border-radius:20px;background:#E8ECF4;white-space:nowrap}.good{background:#E2F3EA;color:#1A6B41}.wait{background:#FFF1C2;color:#6B5300}
+.need{background:#FFF6D6;border-color:#F0DF9C}.need ol{padding-left:20px}.need li+li{margin-top:8px}.need p{margin-top:12px}
+#thanks{background:#E2F3EA;border-color:#B9DFCB}#thanks h2{margin-bottom:4px}
+summary{cursor:pointer;padding:12px 0;min-height:44px;border-top:1px solid var(--line);font-weight:600;color:var(--navy)}
+#ask iframe{display:block;width:100%;border:0;min-height:620px;margin-top:14px}
+#msg{padding:18vh 20px;text-align:center;max-width:560px;margin:auto}#msg .b{margin-top:18px}#msg p{margin-top:8px;color:var(--slate)}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:0}main>*{display:contents}.need{order:-1}#thanks{order:-2}.asking .need,.asking .side,.asking #now{display:none}}
+@media(max-width:700px){header{padding-bottom:26px}.brand{margin-bottom:24px}#steps{flex-direction:column;margin-top:24px}#steps li{padding:0 0 14px 32px;font-size:16px}#steps li::before{top:8px;bottom:-8px;left:8px;right:auto;width:3px;height:auto}#steps li:last-child{padding-bottom:0}#steps li:last-child::before{display:none}.c{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="msg" role="status"><h2>Loading your project</h2><p>This takes a few seconds.</p></div>
+
+<div id="page" hidden>
+<header>
+  <div class="brand"><img src="../images/mark.png" alt=""><span>Blueribbon Analytics</span></div>
+  <h1 id="title"></h1><p id="who"></p><ol id="steps"></ol>
+</header>
+<main id="main">
+  <section>
+    <div class="c" id="thanks" role="status" tabindex="-1" hidden><h2>Sent, thank you.</h2><p id="tn"></p></div>
+    <div class="c" id="now"></div>
+    <div class="c" id="ask" hidden><div class="row"><h2>Send a request</h2><button class="b s" id="close" type="button">Close</button></div><div id="form"></div></div>
+    <div class="c" id="reqs"><div class="row"><h2>Your requests</h2><button class="b" id="open" type="button">Send a request</button></div><div class="list" id="list"></div></div>
+  </section>
+  <aside>
+    <div class="c need" id="need" hidden><h2>Needed from you</h2><ol></ol><p>A quick reply to my last email is enough.</p></div>
+    <div class="c side"><h2>Files and data</h2><p>Please keep sending report files and customer data by email. This page is only for requests and progress.</p></div>
+    <div class="c side"><h2>Questions?</h2><p>Write to <a href="mailto:royce@blueribbonanalytics.com">royce@blueribbonanalytics.com</a></p></div>
+  </aside>
+</main>
+</div>
+
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbxACrMKPXlZufUL_s5ASy49I-7M59dkWiHz_Qx0vZxIMBBhcmV2WfkH8BOLVbYvtOyr/exec',FORM='zEZ291';
+const $=s=>document.querySelector(s),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const STAGES=['Kickoff','Building','Review','Changes','Approved','Complete'],HEAD=['Getting started','Your report is being built','Your review copy is ready','Working through your changes','Approved','All done'],TEXT=['I am getting everything ready.','I will post an update here as soon as there is something to see.','Have a look and tell me if anything is off.','I am working on what you sent.','Thank you. I am preparing the handover.','Everything is delivered.'];
+const day=d=>/^\d{4}-\d\d-\d\d/.test(d||'')?new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}):'';
+let key='',data=null,seen=0;
+const store=v=>{try{if(v)localStorage.setItem('br_sent_'+key,JSON.stringify(v));return JSON.parse(localStorage.getItem('br_sent_'+key)||'[]')}catch{return v||[]}};
+let sent=[];
+function say(h,p,retry){$('#page').hidden=true;const m=$('#msg');m.hidden=false;m.innerHTML=`<h2>${esc(h)}</h2><p>${p}</p>${retry?'<button class="b" type="button">Try again</button>':''}`;m.querySelector('button')?.addEventListener('click',()=>{say('Loading your project','This takes a few seconds.');load()})}
+const mail='<a href="mailto:royce@blueribbonanalytics.com">royce@blueribbonanalytics.com</a>';
+async function load(){
+  key=location.hash.slice(1).trim();sent=store();
+  if(!/^[A-Za-z0-9]{20,40}$/.test(key))return say('This link is not complete','Please open the full link from my email, or write to '+mail+'.');
+  const mine=key;
+  try{const r=await fetch(API+'?hub='+key,{cache:'no-store',redirect:'follow'}),d=await r.json();if(mine!=key)return;seen=Date.now();
+    if(d.none){data=null;return say('This page is not available','The link may have changed. Write to '+mail+' and I will send you the right one.')}
+    data=d;draw()}
+  catch{if(!data&&mine==key)say('Your project did not load','Please check your connection and try again.',1)}
+}
+function item(r){
+  const[c,t]=r.done?['good','Done']:r.w?['wait','Waiting on you']:r.k=='Included'?['wait','In progress']:r.k=='New'?['','Received']:['wait','Quote first'];
+  const s=r.done?(r.on?'Finished '+day(r.on):'Finished'):r.k=='New'?'I will confirm this shortly':r.k=='Included'?'Included in your plan':'New work, I will email you a quote first';
+  return`<div class="li"><span>${esc(r.t)}<small>${s}</small></span><span class="pill ${c}">${t}</span></div>`}
+function draw(){
+  const d=data,i=Math.min(5,Math.max(0,d.stage|0)),R=d.req||[];
+  $('#msg').hidden=true;$('#page').hidden=false;document.title=d.title+' | Blueribbon Analytics';
+  $('#title').textContent=d.title;$('#who').textContent='Prepared for '+d.name;
+  $('#steps').innerHTML=STAGES.map((n,x)=>`<li class="${x<i?'d':x==i?'n':''}"${x==i?' aria-current="step"':''}><span></span>${n}</li>`).join('');
+  $('#now').innerHTML=`<h2>${HEAD[i]}</h2><p style="white-space:pre-line">${esc(d.upd||TEXT[i])}</p>${d.updOn?`<p class="when">Royce, ${day(d.updOn)}</p>`:''}${/^https:\/\//.test(d.link||'')?`<p style="margin-top:14px"><a class="b" href="${esc(d.link)}" target="_blank" rel="noopener">${i>3?'Open your report':'Open the review copy'}</a></p>`:''}`;
+  // requests sent from this browser show at once, until HQ has them
+  sent=sent.filter(s=>!R.some(r=>(r.src&&r.src.split('-')[0]==s.id)||r.t.trim()==s.t.trim())&&Date.now()-s.at<14*864e5);store(sent);
+  const open=[...R.filter(r=>!r.done),...sent.map(s=>({t:s.t,k:'New'}))],done=R.filter(r=>r.done),was=$('#list details')?.open;
+  $('#list').innerHTML=(open.map(item).join('')||'<p style="color:var(--slate)">Nothing open. Send me anything you want changed or added.</p>')+(done.length?`<details${was===false?'':' open'}><summary>Done (${done.length})</summary>${done.map(item).join('')}</details>`:'');
+  const N=(d.need||'').split('\n').map(l=>l.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean);
+  $('#need').hidden=!N.length;$('#need ol').innerHTML=N.map(l=>`<li>${esc(l)}</li>`).join('');if(N.length==1)$('#need ol').style.cssText='list-style:none;padding:0';else $('#need ol').style.cssText='';
+}
+function ask(on){
+  $('#ask').hidden=!on;$('#reqs').hidden=on;$('#main').classList.toggle('asking',on);
+  if(!on){$('#form').innerHTML='';return}
+  $('#thanks').hidden=true;
+  const src=`https://tally.so/embed/${FORM}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1&project=${encodeURIComponent(data.title)}`;
+  $('#form').innerHTML=`<iframe title="Send a request" height="620" data-tally-src="${esc(src)}"></iframe>`;
+  const go=()=>window.Tally?Tally.loadEmbeds():$('#form iframe')&&($('#form iframe').src=src);
+  if(window.Tally)go();else{const s=document.createElement('script');s.src='https://tally.so/widgets/embed.js';s.onload=s.onerror=go;document.body.append(s)}
+  $('#ask').scrollIntoView({behavior:'smooth',block:'start'});
+}
+addEventListener('message',e=>{
+  if(e.origin!='https://tally.so'||$('#ask').hidden)return;let m=e.data;if(typeof m=='string')try{m=JSON.parse(m)}catch{return}
+  if(m?.event!='Tally.FormSubmitted'||(m.payload?.formId&&m.payload.formId!=FORM))return;
+  const T=(m.payload?.fields||[]).filter(f=>f.type=='TEXTAREA').map(f=>f.answer?.value??f.answer?.raw??f.value).filter(v=>typeof v=='string'&&v.trim());
+  sent.push(...T.map(t=>({t,id:m.payload.id||'',at:Date.now()})));store(sent);
+  ask(false);draw();$('#tn').textContent=(T.length>1?`I have your ${T.length} requests.`:'I have your request.')+' You will see the status change here, and I will email you if I have a question.';
+  $('#thanks').hidden=false;$('#thanks').focus({preventScroll:true});$('#thanks').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#open').onclick=()=>ask(true);$('#close').onclick=()=>ask(false);
+addEventListener('hashchange',()=>{data=null;ask(false);say('Loading your project','This takes a few seconds.');load()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data&&Date.now()-seen>60000)load()});
+load();
+}
+</script>
+</body>
+</html>
